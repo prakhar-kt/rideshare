@@ -35,3 +35,4 @@ def dim_customers():
                 "valid_to",
                 "is_current"
             )
+    )
