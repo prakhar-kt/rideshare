@@ -1,0 +1,55 @@
+customers/
+row_count: 1000
+schema: StructType([StructField('customer_id', IntegerType(), True), StructField('customer_name', StringType(), True), StructField('email', StringType(), True), StructField('phone', StringType(), True), StructField('city', StringType(), True), StructField('rating', DoubleType(), True), StructField('created_datetime', TimestampType(), True), StructField('updated_datetime', TimestampType(), True)])
++-----------+---------------+------------------------+---------------------+----------------+------+-------------------+-------------------+
+|customer_id|customer_name  |email                   |phone                |city            |rating|created_datetime   |updated_datetime   |
++-----------+---------------+------------------------+---------------------+----------------+------+-------------------+-------------------+
+|1          |Kimberly Strong|jade31@example.org      |+1-912-702-5420x551  |West Maryfort   |4.46  |2025-02-13 22:07:34|2025-04-09 22:07:34|
+|2          |Vanessa Cook   |laura74@example.net     |893-469-2456         |South Hectorfurt|4.61  |2026-03-23 05:13:00|2026-12-28 05:13:00|
+|3          |Lance Robinson |bowmandonald@example.org|001-227-574-7318x7518|New Jamesfurt   |3.83  |2026-06-16 02:15:53|2026-10-28 02:15:53|
++-----------+---------------+------------------------+---------------------+----------------+------+-------------------+-------------------+
+only showing top 3 rows
+drivers/
+row_count: 250
+schema: StructType([StructField('driver_id', IntegerType(), True), StructField('driver_name', StringType(), True), StructField('city', StringType(), True), StructField('license_number', StringType(), True), StructField('driver_rating', DoubleType(), True), StructField('created_datetime', TimestampType(), True), StructField('updated_datetime', TimestampType(), True)])
++---------+----------------+--------------+--------------+-------------+-------------------+-------------------+
+|driver_id|driver_name     |city          |license_number|driver_rating|created_datetime   |updated_datetime   |
++---------+----------------+--------------+--------------+-------------+-------------------+-------------------+
+|1        |Krystal Garcia  |Ryanfort      |rO520843      |4.8          |2024-02-22 11:25:48|2026-07-16 11:25:48|
+|2        |Christine Moore |South Miketown|Kh002868      |4.22         |2024-10-22 18:14:07|2025-08-01 18:14:07|
+|3        |Catherine Ingram|Alexton       |eF376550      |4.68         |2022-07-03 13:05:35|2024-04-03 13:05:35|
++---------+----------------+--------------+--------------+-------------+-------------------+-------------------+
+only showing top 3 rows
+payments/
+row_count: 10000
+schema: StructType([StructField('payment_id', IntegerType(), True), StructField('trip_id', IntegerType(), True), StructField('payment_method', StringType(), True), StructField('payment_amount', DoubleType(), True), StructField('payment_status', StringType(), True), StructField('created_datetime', TimestampType(), True), StructField('updated_datetime', TimestampType(), True)])
++----------+-------+--------------+--------------+--------------+-------------------+-------------------+
+|payment_id|trip_id|payment_method|payment_amount|payment_status|created_datetime   |updated_datetime   |
++----------+-------+--------------+--------------+--------------+-------------------+-------------------+
+|1         |1      |Apple Pay     |46.87         |Success       |2025-12-24 12:15:15|2025-12-26 12:15:15|
+|2         |2      |Apple Pay     |48.65         |Success       |2025-08-24 06:24:08|2025-08-28 06:24:08|
+|3         |3      |Debit Card    |61.68         |Success       |2026-05-01 04:01:34|2026-05-28 04:01:34|
++----------+-------+--------------+--------------+--------------+-------------------+-------------------+
+only showing top 3 rows
+trips/
+row_count: 10000
+schema: StructType([StructField('trip_id', IntegerType(), True), StructField('customer_id', IntegerType(), True), StructField('driver_id', IntegerType(), True), StructField('pickup_datetime', TimestampType(), True), StructField('dropoff_datetime', TimestampType(), True), StructField('pickup_location', StringType(), True), StructField('dropoff_location', StringType(), True), StructField('distance_km', DoubleType(), True), StructField('fare_amount', DoubleType(), True), StructField('trip_status', StringType(), True), StructField('created_datetime', TimestampType(), True), StructField('updated_datetime', TimestampType(), True)])
++-------+-----------+---------+-------------------+-------------------+---------------+----------------+-----------+-----------+-----------+-------------------+-------------------+
+|trip_id|customer_id|driver_id|pickup_datetime    |dropoff_datetime   |pickup_location|dropoff_location|distance_km|fare_amount|trip_status|created_datetime   |updated_datetime   |
++-------+-----------+---------+-------------------+-------------------+---------------+----------------+-----------+-----------+-----------+-------------------+-------------------+
+|1      |750        |243      |2025-12-24 11:46:15|2025-12-24 12:10:15|Millerstad     |Nicholasburgh   |13.58      |46.87      |Completed  |2025-12-24 11:46:15|2026-02-03 11:46:15|
+|2      |992        |144      |2025-08-24 05:45:08|2025-08-24 06:21:08|East Anneland  |Davisfort       |26.32      |48.65      |Completed  |2025-08-24 05:45:08|2025-10-23 05:45:08|
+|3      |604        |209      |2026-05-01 03:13:34|2026-05-01 03:57:34|Amandashire    |Barrton         |31.69      |61.68      |Completed  |2026-05-01 03:13:34|2026-05-21 03:13:34|
++-------+-----------+---------+-------------------+-------------------+---------------+----------------+-----------+-----------+-----------+-------------------+-------------------+
+only showing top 3 rows
+vehicles/
+row_count: 250
+schema: StructType([StructField('vehicle_id', IntegerType(), True), StructField('driver_id', IntegerType(), True), StructField('vehicle_model', StringType(), True), StructField('vehicle_year', IntegerType(), True), StructField('license_plate', StringType(), True), StructField('created_datetime', TimestampType(), True), StructField('updated_datetime', TimestampType(), True)])
++----------+---------+-------------+------------+-------------+-------------------+-------------------+
+|vehicle_id|driver_id|vehicle_model|vehicle_year|license_plate|created_datetime   |updated_datetime   |
++----------+---------+-------------+------------+-------------+-------------------+-------------------+
+|1         |1        |Honda Accord |2025        |eMm-4717     |2023-05-05 21:06:01|2023-10-24 21:06:01|
+|2         |2        |Kia Forte    |2021        |SKw-8747     |2025-05-18 02:11:26|2026-03-02 02:11:26|
+|3         |3        |Tesla Model 3|2024        |wDF-3370     |2023-01-02 06:45:20|2025-04-19 06:45:20|
++----------+---------+-------------+------------+-------------+-------------------+-------------------+
+only showing top 3 rows
