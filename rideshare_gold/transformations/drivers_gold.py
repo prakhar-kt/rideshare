@@ -1,27 +1,26 @@
 from pyspark import pipelines as dp
-from pyspark.sql.functions import *
-from pyspark.sql.types import *
+from pyspark.sql.functions import row_number, when, least, coalesce, col, lit
 from pyspark.sql import Window
 
 @dp.materialized_view(
-    name="rideshare.gold.drivers_dim",
+    name="rideshare.gold.dim_drivers",
     comment="Drivers dim table, with history, one row per version"
 )
 def dim_drivers():
-    versions = Window.partitionBy("driver_id").orderBy("_START_AT")
+    versions = Window.partitionBy("driver_id").orderBy("__START_AT")
     is_first_version = row_number().over(versions) == 1
 
     return (
         spark.read.table("rideshare.silver.drivers")
             .withColumn(
-                "valid_from", when(is_first_version, least("created_at", "_START_AT"))
-                                  .otherwise("_START_AT")
+                "valid_from", when(is_first_version, least("created_datetime", "__START_AT"))
+                                  .otherwise(col("__START_AT"))
             )
             .withColumn(
-                "valid_to", coalesce(col("_END_AT"), lit("9999-12-31").cast(timestamp))
+                "valid_to", coalesce(col("__END_AT"), lit("9999-12-31").cast("timestamp"))
             )
             .withColumn(
-                is_current, col("_END_AT").isNull()
+                "is_current", col("__END_AT").isNull()
             )
             .select(
                 "driver_id",

@@ -1,6 +1,5 @@
 from pyspark import pipelines as dp
-from pyspark.sql.functions import *
-from pyspark.sql.types import *
+from pyspark.sql.functions import coalesce, lead, least, lit, col
 from pyspark.sql import Window
 
 @dp.materialized_view(
@@ -11,23 +10,23 @@ from pyspark.sql import Window
 )
 def dim_vehicles():
     drivers_vehicles = Window.partitionBy("driver_id")\
-                        .orderBy("_START_AT", "vehicle_id")
-    next_vehicle_starts = lead("_START_AT").over(driver_vehicles)
+                        .orderBy("__START_AT", "vehicle_id")
+    next_vehicle_starts = lead("__START_AT").over(drivers_vehicles)
 
     return (
         spark.read.table("rideshare.silver.vehicles")
             .filter("driver_id IS NOT NULL")
-            .withColumn("valid_from", col("_START_AT"))
+            .withColumn("valid_from", col("__START_AT"))
             .withColumn(
                 "valid_to", 
                 coalesce(
-                    least(col("_END_AT"), next_vehicle_starts), 
-                    lit("9999-12-31").cast(timestamp),
+                    least(col("__END_AT"), next_vehicle_starts), 
+                    lit("9999-12-31").cast("timestamp"),
                     ) 
             )
             .withColumn(
                 "is_current", 
-                col("valid_to") == lit("9999-12-31").cast(timestamp)
+                col("valid_to") == lit("9999-12-31").cast("timestamp")
                 )
             .select(
                 "driver_id",

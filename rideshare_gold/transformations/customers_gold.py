@@ -1,10 +1,8 @@
 from pyspark import pipelines as dp
-from pyspark.sql.functions import *
-from pyspark.sql.types import *
+from pyspark.sql.functions import row_number, when, least, col, coalesce, lit
 from pyspark.sql import Window
 
-SILVER = "rideshare.silver.customers"
-GOLD = "rideshare.gold"
+
 
 @dp.materialized_view(
     name="rideshare.gold.dim_customers",
@@ -13,20 +11,20 @@ GOLD = "rideshare.gold"
 )
 def dim_customers():
 
-    versions = Window.partitionBy("customer_id").orderBy("_START_AT")
+    versions = Window.partitionBy("customer_id").orderBy("__START_AT")
     is_first_version = row_number().over(versions) == 1
 
     return (
-        spark.read.table(SILVER)
+        spark.read.table("rideshare.silver.customers")
             .withColumn(
-                "valid_from", when(is_first_version, least("created_datetime", "_START_AT"))
-                                .otherwise(col("_START_AT"))
+                "valid_from", when(is_first_version, least("created_datetime", "__START_AT"))
+                                .otherwise(col("__START_AT"))
             )
             .withColumn(
-                "valid_to", coalesce(col("_END_AT"), lit("9999-12-31").cast("timestamp"))
+                "valid_to", coalesce(col("__END_AT"), lit("9999-12-31").cast("timestamp"))
             )
             .withColumn(
-                "is_current", when(col("_END_AT").isNull())
+                "is_current", col("__END_AT").isNull()
             )
             .select(
                 "customer_id",

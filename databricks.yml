@@ -1,0 +1,59 @@
+# Databricks bundle for the rideshare pipelines.
+# Uses the DEFAULT profile from `databricks auth login`.
+bundle:
+  name: rideshare
+
+sync:
+  exclude:
+    - dbpysparkenv/**
+    - .mypy_cache/**
+
+resources:
+  pipelines:
+    # customers, drivers, vehicles: bronze + silver
+    rideshare_batch:
+      name: rideshare_batch
+      catalog: rideshare
+      schema: bronze # only a default; the code uses full table names
+      serverless: true
+      continuous: false
+      root_path: ./rideshare_batch
+      libraries:
+        - glob:
+            include: ./rideshare_batch/transformations/**
+      lifecycle:
+        prevent_destroy: true # block any deploy that would delete the tables
+
+    # trips, payments: bronze + silver
+    rideshare_trips:
+      name: rideshare_trips
+      catalog: rideshare
+      schema: bronze
+      serverless: true
+      continuous: false
+      root_path: ./rideshare_trips
+      libraries:
+        - glob:
+            include: ./rideshare_trips/transformations/**
+      lifecycle:
+        prevent_destroy: true
+
+    # dimensions built from silver; run after the other two
+    rideshare_gold:
+      name: rideshare_gold
+      catalog: rideshare
+      schema: gold
+      serverless: true
+      continuous: false
+      root_path: ./rideshare_gold
+      libraries:
+        - glob:
+            include: ./rideshare_gold/transformations/**
+      lifecycle:
+        prevent_destroy: true
+
+targets:
+  # Add a prod target once the catalog name is no longer hardcoded in the code.
+  dev:
+    mode: development
+    default: true
